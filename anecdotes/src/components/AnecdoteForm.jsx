@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAnecdoteActions } from "../store";
 
-export default function CreateNewAnecdoteForm() {
+export default function AnecdoteForm() {
   const [content, setContent] = useState("");
   const { addAnecdote } = useAnecdoteActions();
 
@@ -11,12 +11,13 @@ export default function CreateNewAnecdoteForm() {
       alert("Content is invalid");
       return;
     }
-    addAnecdote(content);
+    addAnecdote(content.trim());
     setContent("");
   };
 
   return (
     <form onSubmit={handleSubmit}>
+      <h2>create new</h2>
       <div>
         <input
           data-testid="new"
