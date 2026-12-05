@@ -1,3 +1,4 @@
+import CreateNewAnecdoteForm from "./components/CreateNewAnecdoteForm";
 import { useAnecdoteActions, useAnecdotes } from "./store";
 
 const App = () => {
@@ -17,12 +18,7 @@ const App = () => {
         </div>
       ))}
       <h2>create new</h2>
-      <form>
-        <div>
-          <input data-testid="new" />
-        </div>
-        <button>create</button>
-      </form>
+      <CreateNewAnecdoteForm />
     </div>
   );
 };
