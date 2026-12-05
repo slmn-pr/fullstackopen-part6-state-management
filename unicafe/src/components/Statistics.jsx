@@ -5,17 +5,8 @@ const Statistics = () => {
 
   const all = good + neutral + bad;
 
-  if (all === 0) {
-    return (
-      <div>
-        <h2>statistics</h2>
-        <p>No feedback given</p>
-      </div>
-    );
-  }
-
-  const average = (good - bad) / all;
-  const positive = (good * 100) / all;
+  const average = all === 0 ? 0 : (good - bad) / all;
+  const positive = all === 0 ? 0 : (good * 100) / all;
 
   return (
     <div>
