@@ -1,18 +1,24 @@
 import { create } from "zustand";
-import { createAnecdote } from "./services/anecdotes";
+import { createAnecdote, voteAnecdote } from "./services/anecdotes";
 
-export const useAnecdoteStore = create((set) => ({
+export const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filterText: "",
   actions: {
-    vote: (id) =>
-      set((state) => ({
-        anecdotes: state.anecdotes.map((anecdote) =>
-          anecdote.id === id
-            ? { ...anecdote, votes: anecdote.votes + 1 }
-            : anecdote,
-        ),
-      })),
+    vote: async (id) => {
+      let anecdote = get().anecdotes.find((item) => item.id === id);
+
+      const updatedAnecdote = await voteAnecdote(id, anecdote.votes + 1);
+
+      set((state) => {
+        return {
+          ...state,
+          anecdotes: state.anecdotes.map((anecdote) =>
+            anecdote.id === updatedAnecdote.id ? updatedAnecdote : anecdote,
+          ),
+        };
+      });
+    },
 
     setAnecdotes: (anecdotes = []) => set(() => ({ anecdotes })),
 

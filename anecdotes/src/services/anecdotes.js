@@ -25,3 +25,19 @@ export async function createAnecdote(anecdote) {
 
   return response.json();
 }
+
+export async function voteAnecdote(id, votes) {
+  const response = await fetch(`${BASE_URL}/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ votes }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to vote anecdote");
+  }
+
+  return response.json();
+}
