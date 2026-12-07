@@ -5,14 +5,19 @@ export default function AnecdoteForm() {
   const [content, setContent] = useState("");
   const { addAnecdote } = useAnecdoteActions();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!content.trim()) {
       alert("Content is invalid");
       return;
     }
-    addAnecdote(content.trim());
-    setContent("");
+
+    try {
+      await addAnecdote(content.trim());
+      setContent("");
+    } catch (error) {
+      console.error("[AnecdoteForm] error, ", error);
+    }
   };
 
   return (
