@@ -17,8 +17,9 @@ const asObject = (anecdote) => ({
   votes: 0,
 });
 
-const useAnecdoteStore = create((set) => ({
+export const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
+  filterText: "",
   actions: {
     vote: (id) =>
       set((state) => ({
@@ -33,9 +34,13 @@ const useAnecdoteStore = create((set) => ({
       set((state) => ({
         anecdotes: [...state.anecdotes, asObject(content)],
       })),
+
+    filter: (filterText) => set(() => ({ filterText })),
   },
 }));
 
 export const useAnecdotes = () => useAnecdoteStore((state) => state.anecdotes);
 export const useAnecdoteActions = () =>
   useAnecdoteStore((state) => state.actions);
+export const useFilter = () =>
+  useAnecdoteStore((state) => state.actions.filter);
