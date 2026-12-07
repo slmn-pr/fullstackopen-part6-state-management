@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { createAnecdote, voteAnecdote } from "./services/anecdotes";
+import { notify } from "./notificationStore";
 
 export const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
@@ -18,6 +19,7 @@ export const useAnecdoteStore = create((set, get) => ({
           ),
         };
       });
+      notify(`You voted for: ${anecdote.content}`);
     },
 
     setAnecdotes: (anecdotes = []) => set(() => ({ anecdotes })),
@@ -33,6 +35,7 @@ export const useAnecdoteStore = create((set, get) => ({
       set((state) => ({
         anecdotes: [...state.anecdotes, savedAnecdote],
       }));
+      notify(`You created: ${savedAnecdote.content}`);
     },
 
     filter: (filterText) => set(() => ({ filterText })),
