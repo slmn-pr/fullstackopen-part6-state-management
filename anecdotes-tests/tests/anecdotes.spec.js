@@ -257,6 +257,9 @@ test.describe("Anecdotes", () => {
     await page.getByTestId("filter").fill("code");
 
     const matching = ["Real artists ship code", "Untested code is broken code"];
+    const displayedContents = page.locator(
+      ".anecdotes-list > div > div:first-child",
+    );
     const nonMatching = initialAnecdotes
       .map((a) => a.content)
       .filter((content) => !matching.includes(content));
@@ -265,12 +268,10 @@ test.describe("Anecdotes", () => {
       await expect(page.getByText(content, { exact: true })).not.toBeVisible();
     }
 
-    const boxes = [];
     for (const content of matching) {
       await expect(page.getByText(content, { exact: true })).toBeVisible();
-      boxes.push((await anecdoteItem(page, content).boundingBox()).y);
     }
-    expect(boxes[1]).toBeGreaterThan(boxes[0]);
+    await expect(displayedContents).toHaveText(matching);
   });
 
   test("15 voting repeatedly accumulates the anecdote's vote count in the list", async ({
