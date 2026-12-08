@@ -219,14 +219,23 @@ test.describe("Anecdotes", () => {
     ).not.toBeVisible();
   });
 
-  test("12 state initializes with the exact anecdotes and vote counts from the backend", async ({
+  test("12 state initializes with the anecdotes returned by the backend", async ({
     page,
+    request,
   }) => {
-    for (const anecdote of initialAnecdotes) {
+    const response = await request.get("http://localhost:3001/anecdotes");
+    expect(response.ok()).toBe(true);
+    const backendAnecdotes = await response.json();
+
+    for (const anecdote of backendAnecdotes) {
       await expect(anecdoteItem(page, anecdote.content)).toContainText(
         `has ${anecdote.votes}`,
       );
     }
+
+    await expect(page.getByRole("button", { name: "vote" })).toHaveCount(
+      backendAnecdotes.length,
+    );
   });
 
   test("13 the anecdote list receives anecdotes already sorted by votes", async ({
