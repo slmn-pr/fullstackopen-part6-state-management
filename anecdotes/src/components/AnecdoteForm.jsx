@@ -25,6 +25,7 @@ export default function AnecdoteForm() {
       <h2>create new</h2>
       <div>
         <input
+          name="anecdote"
           data-testid="new"
           value={content}
           onChange={(e) => setContent(e.target.value)}

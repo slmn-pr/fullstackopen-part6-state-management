@@ -1,5 +1,9 @@
 import { create } from "zustand";
-import { createAnecdote, voteAnecdote } from "./services/anecdotes";
+import {
+  createAnecdote,
+  deleteAnecdote,
+  voteAnecdote,
+} from "./services/anecdotes";
 import { notify } from "./notificationStore";
 
 export const useAnecdoteStore = create((set, get) => ({
@@ -19,7 +23,7 @@ export const useAnecdoteStore = create((set, get) => ({
           ),
         };
       });
-      notify(`You voted for: ${anecdote.content}`);
+      notify(`you voted '${anecdote.content}'`);
     },
 
     setAnecdotes: (anecdotes = []) => set(() => ({ anecdotes })),
@@ -39,6 +43,24 @@ export const useAnecdoteStore = create((set, get) => ({
     },
 
     filter: (filterText) => set(() => ({ filterText })),
+
+    remove: async (id) => {
+      try {
+        const deletedAnecdote = await deleteAnecdote(id);
+
+        set((state) => ({
+          anecdotes: state.anecdotes.filter(
+            (anecdote) => anecdote.id !== deletedAnecdote.id,
+          ),
+        }));
+
+        notify(`Anecdote deleted successfully!`);
+      } catch (error) {
+        console.error("[useAnecdoteStore] remove, error: ", error);
+
+        notify(error?.response.data?.message ?? "Delete anecdote failed!");
+      }
+    },
   },
 }));
 
