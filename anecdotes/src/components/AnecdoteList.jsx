@@ -14,7 +14,7 @@ export default function AnecdoteList() {
     : sortedAnecdotes;
 
   return (
-    <div>
+    <div className="anecdotes-list">
       {filteredAnecdotes.map((anecdote) => (
         <Anecdote key={anecdote.id} anecdote={anecdote} />
       ))}

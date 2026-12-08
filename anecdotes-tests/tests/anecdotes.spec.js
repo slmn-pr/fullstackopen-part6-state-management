@@ -285,4 +285,14 @@ test.describe("Anecdotes", () => {
     await expect(anecdoteItem(page, content)).toContainText("has 3");
     await expect(anecdoteItem(page, unaffected)).toContainText("has 5");
   });
+
+  test("16 the anecdote list displays store anecdotes sorted by votes", async ({
+    page,
+  }) => {
+    const displayedContents = page.locator(
+      ".anecdotes-list > div > div:first-child",
+    );
+
+    await expect(displayedContents).toHaveText(sortedContents);
+  });
 });
