@@ -1,10 +1,12 @@
 import { useRef } from "react";
 import { useCreateAnecdote } from "../hooks/useAnecdote";
+import { useNotification } from "../context/NotificationContext";
 
 const AnecdoteForm = () => {
   const inputRef = useRef();
 
   const { mutate, isPending } = useCreateAnecdote();
+  const { notify } = useNotification();
 
   const onCreate = (event) => {
     event.preventDefault();
@@ -16,7 +18,15 @@ const AnecdoteForm = () => {
     }
 
     try {
-      mutate(content);
+      mutate(content, {
+        onSuccess: () => {
+          notify("Anecdote created successfully!");
+        },
+        onError: (error) => {
+          console.error("[AnecdoteForm] onCreate error:", error);
+          notify("Failed to create anecdote. Please try again.");
+        },
+      });
       event.target.reset();
     } catch (error) {
       console.error("[AnecdoteForm] onCreate error:", error);
