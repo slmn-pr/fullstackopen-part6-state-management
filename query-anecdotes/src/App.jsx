@@ -1,18 +1,14 @@
 import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
-import { useQuery } from "@tanstack/react-query";
-import { getAllAnecdotes } from "./services/anecdotes";
+import useAnecdotes from "./hooks/useAnecdotes";
+import { useVoteAnecdote } from "./hooks/useAnecdote";
 
 const App = () => {
-  const handleVote = (anecdote) => {
-    console.log("vote");
-  };
+  const { data: anecdotes, isLoading, isError } = useAnecdotes();
+  const { mutate: vote, isPending } = useVoteAnecdote();
 
-  const { data: anecdotes, isLoading } = useQuery({
-    initialData: [],
-    queryKey: ["anecdotes"],
-    queryFn: getAllAnecdotes,
-  });
+  if (isError)
+    return <div>anecdote service not available due to problems in server</div>;
 
   return (
     <div>
@@ -29,7 +25,14 @@ const App = () => {
             <div>{anecdote.content}</div>
             <div>
               has {anecdote.votes}
-              <button onClick={() => handleVote(anecdote)}>vote</button>
+              <button
+                disabled={isPending}
+                onClick={() =>
+                  vote({ id: anecdote.id, votes: anecdote.votes + 1 })
+                }
+              >
+                vote
+              </button>
             </div>
           </div>
         ))}
