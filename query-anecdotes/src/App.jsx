@@ -1,18 +1,18 @@
-import AnecdoteForm from './components/AnecdoteForm'
-import Notification from './components/Notification'
+import AnecdoteForm from "./components/AnecdoteForm";
+import Notification from "./components/Notification";
+import { useQuery } from "@tanstack/react-query";
+import { getAllAnecdotes } from "./services/anecdotes";
 
 const App = () => {
   const handleVote = (anecdote) => {
-    console.log('vote')
-  }
+    console.log("vote");
+  };
 
-  const anecdotes = [
-    {
-      content: 'If it hurts, do it more often',
-      id: '47145',
-      votes: 0,
-    },
-  ]
+  const { data: anecdotes, isLoading } = useQuery({
+    initialData: [],
+    queryKey: ["anecdotes"],
+    queryFn: getAllAnecdotes,
+  });
 
   return (
     <div>
@@ -21,17 +21,20 @@ const App = () => {
       <Notification />
       <AnecdoteForm />
 
-      {anecdotes.map((anecdote) => (
-        <div key={anecdote.id}>
-          <div>{anecdote.content}</div>
-          <div>
-            has {anecdote.votes}
-            <button onClick={() => handleVote(anecdote)}>vote</button>
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
+      {isLoading && <div>loading data...</div>}
 
-export default App
+      {!isLoading &&
+        anecdotes.map((anecdote) => (
+          <div key={anecdote.id}>
+            <div>{anecdote.content}</div>
+            <div>
+              has {anecdote.votes}
+              <button onClick={() => handleVote(anecdote)}>vote</button>
+            </div>
+          </div>
+        ))}
+    </div>
+  );
+};
+
+export default App;
