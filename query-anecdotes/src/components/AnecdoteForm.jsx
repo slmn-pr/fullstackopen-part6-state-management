@@ -1,9 +1,9 @@
 import { useCreateAnecdote } from "../hooks/useAnecdote";
-import { useNotification } from "../context/NotificationContext";
+import useNotify from "../hooks/useNotify";
 
 const AnecdoteForm = () => {
   const { mutate, isPending } = useCreateAnecdote();
-  const { notify } = useNotification();
+  const { notify } = useNotify();
 
   const onCreate = (event) => {
     event.preventDefault();

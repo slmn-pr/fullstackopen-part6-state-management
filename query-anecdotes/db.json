@@ -1,34 +1,29 @@
 {
   "anecdotes": [
     {
-      "id": "4c304dba-ed2f-450c-80e2-d0b91531765f",
+      "id": "79537f47-e29a-4931-8606-e65225595c8b",
       "content": "Make it work, then make it fast",
       "votes": 0
     },
     {
-      "id": "630640bd-e5a7-4326-9804-46d66677f34d",
+      "id": "ecb9f525-0a1f-4101-8295-23e3e4a6741f",
       "content": "There are two hard things in computer science",
       "votes": 3
     },
     {
-      "id": "357fd34d-a5ac-4bad-b062-00369eda38aa",
+      "id": "e9d10eba-d790-484e-aa62-44cb8959bd1f",
       "content": "Untested code is broken code",
       "votes": 3
     },
     {
-      "id": "0a6c42f5-c74a-4c31-acf1-558622930997",
+      "id": "801c8e23-35ec-4a42-9482-88adc2f37cc1",
       "content": "Simplicity is the ultimate sophistication",
       "votes": 5
     },
     {
-      "id": "00eb873c-583a-4e99-935f-bbc722444809",
+      "id": "f3edf2bd-61be-465c-ba05-8a495066bea8",
       "content": "Real artists ship code",
       "votes": 7
-    },
-    {
-      "content": "Tes salman",
-      "votes": 3,
-      "id": "ebe23302-2882-48ba-b60e-b372f99c2363"
     }
   ]
 }

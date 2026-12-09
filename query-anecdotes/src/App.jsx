@@ -2,13 +2,13 @@ import AnecdoteForm from "./components/AnecdoteForm";
 import Notification from "./components/Notification";
 import useAnecdotes from "./hooks/useAnecdotes";
 import { useVoteAnecdote } from "./hooks/useAnecdote";
-import { useNotification } from "./context/NotificationContext";
+import useNotify from "./hooks/useNotify";
 
 const App = () => {
   const { data: anecdotes, isLoading, isError } = useAnecdotes();
   const { mutate: vote, isPending } = useVoteAnecdote();
 
-  const { notify } = useNotification();
+  const { notify } = useNotify();
 
   const handleVote = (anecdote) => {
     vote(

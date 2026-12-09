@@ -1,7 +1,7 @@
-import { useNotification } from "../context/NotificationContext";
+import useNotify from "../hooks/useNotify";
 
 const Notification = () => {
-  const { message, show } = useNotification();
+  const { message, show } = useNotify();
 
   const style = {
     border: "solid",
