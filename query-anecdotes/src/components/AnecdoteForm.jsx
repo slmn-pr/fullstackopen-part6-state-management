@@ -1,43 +1,32 @@
-import { useRef } from "react";
 import { useCreateAnecdote } from "../hooks/useAnecdote";
 import { useNotification } from "../context/NotificationContext";
 
 const AnecdoteForm = () => {
-  const inputRef = useRef();
-
   const { mutate, isPending } = useCreateAnecdote();
   const { notify } = useNotification();
 
   const onCreate = (event) => {
     event.preventDefault();
-    const content = event.target.anecdote.value;
+    const form = event.currentTarget;
+    const content = form.anecdote.value;
 
-    if (!content.trim() || content.trim().length < 5) {
-      alert("Anecdote must be at least 5 characters long.");
-      return inputRef.current.focus();
-    }
-
-    try {
-      mutate(content, {
-        onSuccess: () => {
-          notify("Anecdote created successfully!");
-        },
-        onError: (error) => {
-          console.error("[AnecdoteForm] onCreate error:", error);
-          notify("Failed to create anecdote. Please try again.");
-        },
-      });
-      event.target.reset();
-    } catch (error) {
-      console.error("[AnecdoteForm] onCreate error:", error);
-    }
+    mutate(content, {
+      onSuccess: () => {
+        notify("Anecdote created successfully!");
+        form.reset();
+      },
+      onError: (error) => {
+        console.error("[AnecdoteForm] onCreate error:", error.message);
+        notify(error.message || "Failed to create anecdote. Please try again.");
+      },
+    });
   };
 
   return (
     <div>
       <h3>create new</h3>
       <form onSubmit={onCreate}>
-        <input name="anecdote" ref={inputRef} />
+        <input name="anecdote" />
         <button type="submit" disabled={isPending}>
           {isPending ? "Creating ..." : "create"}
         </button>

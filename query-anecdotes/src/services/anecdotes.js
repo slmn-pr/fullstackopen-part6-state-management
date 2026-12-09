@@ -25,10 +25,14 @@ export async function createAnecdote(content) {
     },
   });
 
-  if (!response.ok)
-    throw new Error(`Failed to create anecdote: ${response.statusText}`);
+  const anecdote = await response.json();
 
-  return response.json();
+  if (!response.ok)
+    throw new Error(
+      anecdote.error || `Failed to create anecdote: ${response.statusText}`,
+    );
+
+  return anecdote;
 }
 
 export async function voteAnecdote(id, votes) {
